@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: "configserver"
+  profiles:
+    #active: native
+    active: git
+  cloud:
+    config:
+      server:
+        #native:
+          #search-locations: "classpath:/config"
+          #search-locations: "file:///C:/Users/Admin/Documents/Config"
+        git:
+          uri: "https://github.com/prasanths28/sps-bank-config.git"
+          default-label: main
+          timeout: 5
+          clone-on-start: true
+          force-pull: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
+encrypt:
+  key: "35ADV6B5GGI2U57VFH6ND53W"
+server:
+  port: 8071
